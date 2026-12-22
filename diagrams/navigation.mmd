@@ -1,0 +1,36 @@
+flowchart TD
+    LOGIN[Авторизация]
+    HOME[Главная страница]
+
+    LOGIN -->|успешный вход| HOME
+    HOME -.->|кнопка «Выход»| LOGIN
+
+    subgraph STUDENT [Студент]
+        MYATT[Моя посещаемость]
+        SCHED_G[Расписание группы]
+    end
+
+    subgraph TEACHER [Преподаватель]
+        LESSONS[Мои занятия]
+        JOURNAL[Журнал посещаемости]
+        REPORTS[Отчёты]
+    end
+
+    subgraph ADMIN [Администратор]
+        SCHEDULE[Расписание]
+        FORM[Форма занятия]
+        REFS[Справочники]
+    end
+
+    HOME -->|меню «Моя посещаемость»| MYATT
+    MYATT -->|меню «Расписание»| SCHED_G
+
+    HOME -->|меню «Мои занятия»| LESSONS
+    LESSONS -->|кнопка «Отметить»| JOURNAL
+    JOURNAL -.->|«Назад к списку»| LESSONS
+    HOME -->|меню «Отчёты»| REPORTS
+
+    HOME -->|меню «Расписание»| SCHEDULE
+    SCHEDULE -->|кнопка «Добавить»| FORM
+    FORM -.->|«Отмена»| SCHEDULE
+    HOME -->|меню «Справочники»| REFS
